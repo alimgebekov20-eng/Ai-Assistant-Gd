@@ -1,17 +1,54 @@
 {
-	"geode": "{{ geode }}",
-	"gd": {
-		"win": "2.2091",
-		"android": "2.2091",
-		"mac": "2.2091",
-		"ios": "2.2091"
-	},
-	"id": "{{ id }}",
-	"name": "{{ name }}",
-	"version": "{{ version }}",
-	"developer": "{{ developer }}",
-	"description": "{{ description }}",
-	"dependencies": {
-		"geode.node-ids": ">=v1.23.3"
-	}
+    "geode": "5.11.2",
+    "gd": {
+        "win": "2.2081",
+        "android": "2.2081",
+        "mac": "2.2081",
+        "ios": "2.2081"
+    },
+    "id": "yourname.ai-editor-assistant",
+    "name": "AI Editor Assistant",
+    "version": "v1.0.0",
+    "developer": "YourName",
+    "description": "Встроенный AI-ассистент для редактора уровней Geometry Dash. Позволяет создавать и изменять уровни с помощью текстовых команд.",
+    "settings": {
+        "api-url": {
+            "name": "API URL",
+            "description": "URL API для запросов (например, https://openrouter.ai/api/v1)",
+            "type": "string",
+            "default": "https://openrouter.ai/api/v1"
+        },
+        "api-key": {
+            "name": "API Key",
+            "description": "Ваш секретный ключ API",
+            "type": "string",
+            "default": ""
+        },
+        "model": {
+            "name": "Model",
+            "description": "Имя модели (например, nvidia-3.5-nemetron)",
+            "type": "string",
+            "default": "nvidia-3.5-nemetron"
+        },
+        "ask-to-delete": {
+            "name": "Ask to delete",
+            "description": "Спрашивать подтверждение перед удалением объектов",
+            "type": "bool",
+            "default": true
+        },
+        "temperature": {
+            "name": "Temperature",
+            "description": "Температура генерации (0.0 - 1.0)",
+            "type": "float",
+            "default": 0.7,
+            "min": 0.0,
+            "max": 1.0,
+            "control": {
+                "slider": true
+            }
+        }
+    },
+    "dependencies": {
+        "geode.node-ids": ">=v1.22.0"
+    }
 }
