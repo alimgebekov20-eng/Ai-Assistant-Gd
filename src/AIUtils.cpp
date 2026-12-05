@@ -25,7 +25,10 @@ namespace ai_utils {
         if (auto res = obj.get(key); res.isOk()) {
             auto& val = res.unwrap();
             if (val.isString()) {
-                return val.asString();
+                // asString() возвращает Result<string>, разворачиваем
+                if (auto strRes = val.asString(); strRes.isOk()) {
+                    return strRes.unwrap();
+                }
             }
         }
         return def;
@@ -35,7 +38,10 @@ namespace ai_utils {
         if (auto res = obj.get(key); res.isOk()) {
             auto& val = res.unwrap();
             if (val.isNumber()) {
-                return static_cast<float>(val.asDouble());
+                // asDouble() возвращает Result<double>, разворачиваем
+                if (auto dblRes = val.asDouble(); dblRes.isOk()) {
+                    return static_cast<float>(dblRes.unwrap());
+                }
             }
         }
         return def;
@@ -45,7 +51,10 @@ namespace ai_utils {
         if (auto res = obj.get(key); res.isOk()) {
             auto& val = res.unwrap();
             if (val.isBool()) {
-                return val.asBool();
+                // asBool() возвращает Result<bool>, разворачиваем
+                if (auto boolRes = val.asBool(); boolRes.isOk()) {
+                    return boolRes.unwrap();
+                }
             }
         }
         return def;
