@@ -7,7 +7,6 @@ namespace ai_utils {
     }
 
     std::optional<CCPoint> parsePosition(const std::string& str) {
-        // Ожидаем формат "x-y" или "x,y"
         std::string s = str;
         std::replace(s.begin(), s.end(), ',', '-');
         auto parts = geode::utils::string::split(s, "-");
@@ -23,22 +22,31 @@ namespace ai_utils {
     }
 
     std::string getString(const matjson::Value& obj, const std::string& key, const std::string& def) {
-        if (auto res = obj.get(key); res && res->isString()) {
-            return res->asString();
+        if (auto res = obj.get(key); res.isOk()) {
+            auto& val = res.unwrap();
+            if (val.isString()) {
+                return val.asString();
+            }
         }
         return def;
     }
 
     float getFloat(const matjson::Value& obj, const std::string& key, float def) {
-        if (auto res = obj.get(key); res && res->isNumber()) {
-            return static_cast<float>(res->asDouble());
+        if (auto res = obj.get(key); res.isOk()) {
+            auto& val = res.unwrap();
+            if (val.isNumber()) {
+                return static_cast<float>(val.asDouble());
+            }
         }
         return def;
     }
 
     bool getBool(const matjson::Value& obj, const std::string& key, bool def) {
-        if (auto res = obj.get(key); res && res->isBool()) {
-            return res->asBool();
+        if (auto res = obj.get(key); res.isOk()) {
+            auto& val = res.unwrap();
+            if (val.isBool()) {
+                return val.asBool();
+            }
         }
         return def;
     }
